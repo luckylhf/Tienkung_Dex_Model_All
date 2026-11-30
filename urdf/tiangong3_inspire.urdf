@@ -1156,7 +1156,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://RH5DG2_L/meshes/left_hand_base.STL" />
+        <mesh filename="package://tiangong3_urdf/meshes/hand_flange_link.STL" />
       </geometry>
       <material name="">
         <color rgba="1 1 1 1" />
@@ -1165,7 +1165,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://RH5DG2_L/meshes/left_hand_base.STL" />
+        <mesh filename="package://tiangong3_urdf/meshes/hand_flange_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -1192,7 +1192,7 @@
     </collision>
   </link>
   <joint name="left_hand_palm_joint" type="fixed">
-    <origin xyz="0 0 0.0295" rpy="0 0 0" />
+    <origin xyz="0 0 0.0225" rpy="0 0 0" />
     <parent link="left_hand_base" />
     <child link="left_hand_palm" />
     <axis xyz="0 0 0" />
@@ -2071,7 +2071,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://RH5DG2_R/meshes/right_hand_base.STL" />
+        <mesh filename="package://tiangong3_urdf/meshes/hand_flange_link.STL" />
       </geometry>
       <material name="">
         <color rgba="1 1 1 1" />
@@ -2080,7 +2080,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://RH5DG2_R/meshes/right_hand_base.STL" />
+        <mesh filename="package://tiangong3_urdf/meshes/hand_flange_link.STL" />
       </geometry>
     </collision>
   </link>
@@ -2107,7 +2107,7 @@
     </collision>
   </link>
   <joint name="right_hand_palm_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="0 0 0" />
+    <origin xyz="0 0 -0.0075" rpy="0 0 0" />
     <parent link="right_hand_base" />
     <child link="right_hand_palm" />
     <axis xyz="0 0 0" />
