@@ -30,8 +30,8 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `urdf/` | 三份 URDF，见「模型文件」 |
-| `meshes/` | 40 个 STL；`tiangong3.urdf` 用其中 39 个，`hand_flange_link.STL`（BrainCo 转接件）由 `tiangong3_brainco.urdf` 引用 |
+| `urdf/` | 五份 URDF，见「模型文件」 |
+| `meshes/` | 41 个 STL；`tiangong3.urdf` 用其中 39 个，`hand_flange_link.STL`（BrainCo 转接件）由 `tiangong3_brainco.urdf` 引用，`6-axis-fts.stl`（六维力传感器，源文件单位为 mm）由两份 `tiangong3_6dfts_*.urdf` 引用 |
 | `launch/display.launch.py` | RViz2 显示启动文件 |
 | `config/display.rviz` | 随启动文件使用的 RViz2 配置 |
 | `mujoco/` | MuJoCo 资源：凸包网格、减面网格与两份 MJCF，详见 `mujoco/README.md` |
@@ -46,9 +46,11 @@
 | --- | --- | --- | --- |
 | `urdf/tiangong3.urdf` | 39 | 38 | 基础 V3 全身模型。根 link 为 `pelvis`；31 个旋转关节 + 7 个固定关节；双臂末端为 `left_tcp_link` / `right_tcp_link` |
 | `urdf/tiangong3_brainco.urdf` | 83 | 82 | 集成 BrainCo Revo2 灵巧手的派生模型。腕部经 `*_hand_flange_link` 转接件连接到手基座 |
-| `urdf/tiangong3_inspire.urdf` | 101 | 100 | 集成 Inspire RH5DG2 灵巧手的派生模型。腕部直接连接到 `*_hand_base` |
+| `urdf/tiangong3_6dfts_brainco.urdf` | 85 | 84 | 在 `tiangong3_brainco.urdf` 基础上，于左右腕与法兰之间各加入一个六维力传感器 `meshes/6-axis-fts.stl` |
+| `urdf/tiangong3_inspire.urdf` | 101 | 100 | 集成 Inspire RH5DG2 灵巧手的派生模型。`*_hand_base` 的视觉/碰撞网格已替换为法兰，并调整掌部接触位置 |
+| `urdf/tiangong3_6dfts_inspire.urdf` | 103 | 102 | 在 `tiangong3_inspire.urdf` 基础上，于左右腕与手基座法兰之间各加入一个六维力传感器 `meshes/6-axis-fts.stl` |
 
-两份派生模型通过 `package://` 引用独立手包的网格，需要先构建对应包。
+四份派生模型通过 `package://` 引用独立手包的网格，需要先构建对应包。
 
 ## 依赖
 
