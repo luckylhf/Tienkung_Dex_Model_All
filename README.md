@@ -31,7 +31,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | `urdf/` | 五份 URDF，见「模型文件」 |
-| `meshes/` | 41 个 STL；`tiangong3.urdf` 用其中 39 个，`hand_flange_link.STL`（BrainCo 转接件）由 `tiangong3_brainco.urdf` 引用，`6-axis-fts.stl`（六维力传感器，源文件单位为 mm）由两份 `tiangong3_6dfts_*.urdf` 引用 |
+| `meshes/` | 41 个 STL；`tiangong3.urdf` 用其中 39 个，`hand_flange_link.STL`（Ø59 × 22.5 mm 腕部法兰，单只 0.0776 kg）由四份派生模型引用，`6-axis-fts.stl`（六维力传感器，源文件单位为 mm，单只 0.13 kg）由两份 `tiangong3_6dfts_*.urdf` 引用 |
 | `launch/display.launch.py` | RViz2 显示启动文件 |
 | `config/display.rviz` | 随启动文件使用的 RViz2 配置 |
 | `mujoco/` | MuJoCo 资源：凸包网格、减面网格与两份 MJCF，详见 `mujoco/README.md` |
@@ -42,15 +42,19 @@
 
 ## 模型文件
 
-| 文件 | links | joints | 说明 |
-| --- | --- | --- | --- |
-| `urdf/tiangong3.urdf` | 39 | 38 | 基础 V3 全身模型。根 link 为 `pelvis`；31 个旋转关节 + 7 个固定关节；双臂末端为 `left_tcp_link` / `right_tcp_link` |
-| `urdf/tiangong3_brainco.urdf` | 83 | 82 | 集成 BrainCo Revo2 灵巧手的派生模型。腕部经 `*_hand_flange_link` 转接件连接到手基座 |
-| `urdf/tiangong3_6dfts_brainco.urdf` | 85 | 84 | 在 `tiangong3_brainco.urdf` 基础上，于左右腕与法兰之间各加入一个六维力传感器 `meshes/6-axis-fts.stl` |
-| `urdf/tiangong3_inspire.urdf` | 101 | 100 | 集成 Inspire RH5DG2 灵巧手的派生模型。`*_hand_base` 的视觉/碰撞网格已替换为法兰，并调整掌部接触位置 |
-| `urdf/tiangong3_6dfts_inspire.urdf` | 103 | 102 | 在 `tiangong3_inspire.urdf` 基础上，于左右腕与手基座法兰之间各加入一个六维力传感器 `meshes/6-axis-fts.stl` |
+| 文件 | links | joints | 总质量（kg） | 说明 |
+| --- | --- | --- | --- | --- |
+| `urdf/tiangong3.urdf` | 39 | 38 | 65.8178 | 基础 V3 全身模型。根 link 为 `pelvis`；31 个旋转关节 + 7 个固定关节；双臂末端为 `left_tcp_link` / `right_tcp_link` |
+| `urdf/tiangong3_brainco.urdf` | 83 | 82 | 65.9849 | 集成 BrainCo Revo2 灵巧手的派生模型。腕部经 `*_hand_flange_link` 转接件连接到手基座 |
+| `urdf/tiangong3_6dfts_brainco.urdf` | 85 | 84 | 66.2449 | 在 `tiangong3_brainco.urdf` 基础上，于左右腕与法兰之间各加入一个六维力传感器 `meshes/6-axis-fts.stl` |
+| `urdf/tiangong3_inspire.urdf` | 101 | 100 | 66.1913 | 集成 Inspire RH5DG2 灵巧手的派生模型。`*_hand_base` 的视觉/碰撞网格已替换为法兰，并调整掌部接触位置 |
+| `urdf/tiangong3_6dfts_inspire.urdf` | 103 | 102 | 66.4513 | 在 `tiangong3_inspire.urdf` 基础上，于左右腕与手基座法兰之间各加入一个六维力传感器 `meshes/6-axis-fts.stl` |
 
 四份派生模型通过 `package://` 引用独立手包的网格，需要先构建对应包。
+
+派生模型的腕部法兰统一使用 `meshes/hand_flange_link.STL`（实体积 28.7516 cm³）：质量按铝 2700 kg/m³ 取 0.0776 kg/只，质心取包围盒中心——Inspire 的 `*_hand_base` 为 z = +0.01125 m，BrainCo 的 `*_hand_flange_link` 因视觉网格绕 y 轴翻转 180° 取 z = −0.01125 m；惯量由网格实体积分得到，并随该翻转变换。六维力传感器单只 0.13 kg，惯量按变换后网格包围盒均质估算。`tiangong3_inspire.urdf` 的 `*_hand_base` 原为 Inspire 手包自带方形法兰的数据（0.0816 kg），已按本包法兰重算。
+
+`Inspire_RH5DG2/RH5DG2_L/meshes/left_hand_base.STL` 与 `Inspire_RH5DG2/RH5DG2_R/meshes/right_hand_base.STL` 是 Inspire 手包自带的方形法兰网格。由于四份派生模型的 `*_hand_base` 已改用通用法兰，这两个 STL 在本包 `urdf/` 中已无任何引用；但它们仍随手包交付，并被手包自身的 `RH5DG2_L.urdf` / `RH5DG2_R.urdf` 引用，因此保留在仓库中，不删除。
 
 ## 依赖
 

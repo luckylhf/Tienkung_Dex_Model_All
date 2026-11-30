@@ -1134,8 +1134,13 @@
     <axis xyz="1 0 0" />
     <limit lower="-1.3264502315156903" upper="1.3264502315156903" effort="40.0" velocity="18.325957145940457" />
   </joint>
-  <!--Left 6-axis F/T sensor: source mesh is in mm; rotate local +Y to the link +Z (toward the hand), scale to meters, apply +180 deg yaw about the link Z axis, and shift the re-fitted cylinder centre onto the hand_base flange axis. Joint rpy=0 keeps both frames coaxial.-->
+  <!--Left 6-axis F/T sensor: source mesh is in mm; rotate local +Y to the link +Z (toward the hand), scale to meters, apply +180 deg yaw about the link Z axis, and shift the re-fitted cylinder centre onto the hand_base flange axis. Joint rpy=0 keeps both frames coaxial. Each sensor weighs 0.13 kg; the inertia below is estimated from the transformed mesh bounding box assuming uniform density.-->
   <link name="left_6dfts_link">
+    <inertial>
+      <origin xyz="-0.001558 -0.004273 0.015" rpy="0 0 0" />
+      <mass value="0.13" />
+      <inertia ixx="5.637447E-05" ixy="0" ixz="0" iyy="4.817446E-05" iyz="0" izz="8.504893E-05" />
+    </inertial>
     <visual>
       <origin xyz="-0.001558 -0.004273 0" rpy="1.5707963267948966 0 3.141592653589793" />
       <geometry>
@@ -1164,8 +1169,13 @@
     <child link="left_hand_base" />
     <axis xyz="0 0 0" />
   </joint>
-  <!--Right 6-axis F/T sensor: source mesh is in mm; rotate local +Y to the link +Z (toward the hand), scale to meters, apply +90 deg yaw about the link Z axis, and shift the re-fitted cylinder centre onto the hand_base flange axis. Joint rpy=0 keeps both frames coaxial.-->
+  <!--Right 6-axis F/T sensor: source mesh is in mm; rotate local +Y to the link +Z (toward the hand), scale to meters, apply +90 deg yaw about the link Z axis, and shift the re-fitted cylinder centre onto the hand_base flange axis. Joint rpy=0 keeps both frames coaxial. Each sensor weighs 0.13 kg; the inertia below is estimated from the transformed mesh bounding box assuming uniform density.-->
   <link name="right_6dfts_link">
+    <inertial>
+      <origin xyz="-0.004273 0.001558 0.015" rpy="0 0 0" />
+      <mass value="0.13" />
+      <inertia ixx="4.817446E-05" ixy="0" ixz="0" iyy="5.637447E-05" iyz="0" izz="8.504893E-05" />
+    </inertial>
     <visual>
       <origin xyz="-0.004273 0.001558 0" rpy="1.5707963267948966 0 1.5707963267948966" />
       <geometry>
@@ -1194,11 +1204,12 @@
     <child link="right_hand_base" />
     <axis xyz="0 0 0" />
   </joint>
+  <!--Flange inertial: mass from the flange mesh volume (28.7516 cm3) at aluminium density 2700 kg/m3; centre of mass at the bounding-box centre; inertia about that point.-->
   <link name="left_hand_base">
     <inertial>
-      <origin xyz="0.000590322130425508 4.41124716199504E-08 0.018658174252011" rpy="0 0 0" />
-      <mass value="0.0816272431941728" />
-      <inertia ixx="2.75104643743656E-05" ixy="5.1239352366421E-11" ixz="3.17182009921747E-08" iyy="2.64222033522155E-05" iyz="-9.18935840579926E-12" izz="3.62935316168478E-05" />
+      <origin xyz="0 0 0.01125" rpy="0 0 0" />
+      <mass value="0.0776293" />
+      <inertia ixx="2.691652E-05" ixy="-6.738476E-07" ixz="-2.74966E-12" iyy="2.685001E-05" iyz="3.915183E-12" izz="4.741692E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -2109,11 +2120,12 @@
     <axis xyz="0 0 0" />
     <limit lower="0" upper="0" effort="0" velocity="0" />
   </joint>
+  <!--Flange inertial: mass from the flange mesh volume (28.7516 cm3) at aluminium density 2700 kg/m3; centre of mass at the bounding-box centre; inertia about that point.-->
   <link name="right_hand_base">
     <inertial>
-      <origin xyz="0.000590324230515735 -4.41066235895571E-08 0.018658168492136" rpy="0 0 0" />
-      <mass value="0.0816272765426702" />
-      <inertia ixx="2.75104686550082E-05" ixy="-4.85912163791786E-11" ixz="3.17186486652321E-08" iyy="2.64222243265588E-05" iyz="1.09459930565619E-11" izz="3.6293548175617E-05" />
+      <origin xyz="0 0 0.01125" rpy="0 0 0" />
+      <mass value="0.0776293" />
+      <inertia ixx="2.691652E-05" ixy="-6.738476E-07" ixz="-2.74966E-12" iyy="2.685001E-05" iyz="3.915183E-12" izz="4.741692E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />

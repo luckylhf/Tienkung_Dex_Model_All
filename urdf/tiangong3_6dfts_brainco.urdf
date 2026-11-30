@@ -1134,9 +1134,14 @@
     <axis xyz="1 0 0" />
     <limit lower="-1.3264502315156903" upper="1.3264502315156903" effort="40.0" velocity="18.325957145940457" />
   </joint>
-  <!--TG30-07-01-01-V01 hand flanges replace the V3 fist meshes; inertial data is unavailable.-->
-  <!--Left 6-axis F/T sensor: same mm-to-m and +Y to negative Z handling as the right side, plus a +90 deg yaw about the link Z axis; cylinder centre was re-fitted after yaw. Link frames stay coaxial with the flange (all fixed joints rpy=0).-->
+  <!--TG30-07-01-01-V01 hand flanges replace the V3 fist meshes. Flange inertial: mass from the flange mesh volume (28.7516 cm3) at aluminium density 2700 kg/m3, centre of mass at the bounding-box centre, inertia transformed for the rpy="0 pi 0" visual flip.-->
+  <!--Left 6-axis F/T sensor: same mm-to-m and +Y to negative Z handling as the right side, plus a +90 deg yaw about the link Z axis; cylinder centre was re-fitted after yaw. Link frames stay coaxial with the flange (all fixed joints rpy=0). Each sensor weighs 0.13 kg; the inertia below is estimated from the transformed mesh bounding box assuming uniform density.-->
   <link name="left_6dfts_link">
+    <inertial>
+      <origin xyz="0.004273 0.001558 -0.015" rpy="0 0 0" />
+      <mass value="0.13" />
+      <inertia ixx="4.817446E-05" ixy="0" ixz="0" iyy="5.637447E-05" iyz="0" izz="8.504893E-05" />
+    </inertial>
     <visual>
       <origin xyz="0.004273 0.001558 0" rpy="-1.5707963267948966 0 1.5707963267948966" />
       <geometry>
@@ -1160,6 +1165,11 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="left_hand_flange_link">
+    <inertial>
+      <origin xyz="0 0 -0.01125" rpy="0 0 0" />
+      <mass value="0.0776293" />
+      <inertia ixx="2.691652E-05" ixy="6.738476E-07" ixz="-2.74966E-12" iyy="2.685001E-05" iyz="-3.915183E-12" izz="4.741692E-05" />
+    </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 3.141592653589793 0" />
       <geometry>
@@ -1182,8 +1192,13 @@
     <child link="left_hand_flange_link" />
     <axis xyz="0 0 0" />
   </joint>
-  <!--6-axis F/T sensor: source mesh is in mm; rotate local +Y to the wrist axis (-Z), scale to meters, and shift the fitted cylinder centre onto the flange axis. Link frames stay coaxial with the flange (all fixed joints rpy=0).-->
+  <!--6-axis F/T sensor: source mesh is in mm; rotate local +Y to the wrist axis (-Z), scale to meters, and shift the fitted cylinder centre onto the flange axis. Link frames stay coaxial with the flange (all fixed joints rpy=0). Each sensor weighs 0.13 kg; the inertia below is estimated from the transformed mesh bounding box assuming uniform density.-->
   <link name="right_6dfts_link">
+    <inertial>
+      <origin xyz="0.00156 -0.00427 -0.015" rpy="0 0 0" />
+      <mass value="0.13" />
+      <inertia ixx="5.637447E-05" ixy="0" ixz="0" iyy="4.817446E-05" iyz="0" izz="8.504893E-05" />
+    </inertial>
     <visual>
       <origin xyz="0.00156 -0.00427 0" rpy="-1.5707963267948966 0 0" />
       <geometry>
@@ -1207,6 +1222,11 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="right_hand_flange_link">
+    <inertial>
+      <origin xyz="0 0 -0.01125" rpy="0 0 0" />
+      <mass value="0.0776293" />
+      <inertia ixx="2.691652E-05" ixy="6.738476E-07" ixz="-2.74966E-12" iyy="2.685001E-05" iyz="-3.915183E-12" izz="4.741692E-05" />
+    </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 3.141592653589793 0" />
       <geometry>

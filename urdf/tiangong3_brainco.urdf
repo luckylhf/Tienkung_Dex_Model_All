@@ -1134,8 +1134,13 @@
     <axis xyz="1 0 0" />
     <limit lower="-1.3264502315156903" upper="1.3264502315156903" effort="40.0" velocity="18.325957145940457" />
   </joint>
-  <!--TG30-07-01-01-V01 hand flanges replace the V3 fist meshes; inertial data is unavailable.-->
+  <!--TG30-07-01-01-V01 hand flanges replace the V3 fist meshes. Flange inertial: mass from the flange mesh volume (28.7516 cm3) at aluminium density 2700 kg/m3, centre of mass at the bounding-box centre, inertia transformed for the rpy="0 pi 0" visual flip.-->
   <link name="left_hand_flange_link">
+    <inertial>
+      <origin xyz="0 0 -0.01125" rpy="0 0 0" />
+      <mass value="0.0776293" />
+      <inertia ixx="2.691652E-05" ixy="6.738476E-07" ixz="-2.74966E-12" iyy="2.685001E-05" iyz="-3.915183E-12" izz="4.741692E-05" />
+    </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 3.141592653589793 0" />
       <geometry>
@@ -1159,6 +1164,11 @@
     <axis xyz="0 0 0" />
   </joint>
   <link name="right_hand_flange_link">
+    <inertial>
+      <origin xyz="0 0 -0.01125" rpy="0 0 0" />
+      <mass value="0.0776293" />
+      <inertia ixx="2.691652E-05" ixy="6.738476E-07" ixz="-2.74966E-12" iyy="2.685001E-05" iyz="-3.915183E-12" izz="4.741692E-05" />
+    </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 3.141592653589793 0" />
       <geometry>
