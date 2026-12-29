@@ -239,7 +239,7 @@ if __name__ == "__main__":
 
     package_dir = Path(__file__).resolve().parent.parent
     urdf_file = package_dir / "urdf" / "tiangong3.urdf"
-    csv_file = package_dir / "关键参数" / "URDF关键参数表 - 天工行者Dex(V3).csv"
+    csv_file = package_dir / "关键参数" / "URDF关键参数表 - 天工行者Dex(V3)_20261229.csv"
     names = find_link_name_in_csv(csv_file)
     missing_links = check_urdf_links(urdf_file, names)
     if missing_links:

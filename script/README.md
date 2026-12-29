@@ -32,7 +32,7 @@
 
 | 脚本 | 用途 | 默认输入 | 输出或影响 |
 | --- | --- | --- | --- |
-| `check_link_and_update.py` | 检查或回写 link 的质量、质心和惯性参数 | `关键参数/URDF关键参数表 - 天工行者Dex(V3).csv`、`urdf/tiangong3.urdf` | `--check` 只报告；`--update` 修改 URDF |
+| `check_link_and_update.py` | 检查或回写 link 的质量、质心和惯性参数 | `关键参数/URDF关键参数表 - 天工行者Dex(V3)_20261229.csv`、`urdf/tiangong3.urdf` | `--check` 只报告；`--update` 修改 URDF |
 | `check_joint_and_update.py` | 检查或回写 joint 的类型、轴向和限位参数 | 同上 | `--check` 只报告；`--update` 修改 URDF |
 | `prime_to_convex.py` | 将 STL 转为凸包，降低 MuJoCo 加载网格的复杂度 | `meshes/` | 写入 `mujoco/meshes_convex/` |
 | `make_mjcf_torq.py` | 按 URDF 的 effort 等数据生成带执行器参数的 MJCF，网格目录可选 | `urdf/tiangong3.urdf`、`mujoco/meshes_convex/` 或 `mujoco/meshes_simplify/` | 生成 MJCF（默认覆盖 `mujoco/tiangong3_torq.xml`） |
